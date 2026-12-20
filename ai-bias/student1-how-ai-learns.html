@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="مشروع بحثي في البرمجة والذكاء الاصطناعي — تانية بكالوريا: تنوع البيانات والتحيز في الذكاء الاصطناعي التوليدي">
+<title>كيف تتعلم الأدوات التوليدية؟ | تنوع البيانات والتحيز</title>
+<link rel="stylesheet" href="assets/style.css"><script defer src="assets/site.js"></script></head><body>
+<div class="top-progress" id="readingProgress"></div>
+<button class="back-top" id="backTop" aria-label="العودة إلى أعلى الصفحة">↑</button>
+<button class="chat-launch" id="chatLaunch" type="button">مساعد البحث</button>
+<section class="chat-panel" id="chatPanel" aria-label="مساعد البحث">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>مساعد البحث عن التحيز في الذكاء الاصطناعي</strong>
+<button class="tool-btn" id="chatClose" type="button">إغلاق</button></div>
+<p class="notice">مساعد مبسط يعتمد على معلومات المشروع المضمنة، وليس خدمة ذكاء اصطناعي متصلة بالإنترنت.</p>
+<textarea id="chatQuestion" placeholder="اسأل مثلًا: ما التحيز؟ أو ما الميثاق الأخلاقي؟"></textarea>
+<button class="tool-btn" id="chatAsk" type="button">اعرض الإجابة</button>
+<div class="chat-answer" id="chatAnswer">اكتب سؤالك وسأحاول توجيهك إلى الجزء المناسب.</div></section>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="index.html">BIAS<span>/</span>LAB</a>
+<nav class="nav-links"><a class="nav-link" href="index.html">الرئيسية</a><a class="nav-link active" href="student1-how-ai-learns.html">01 · التعلم من البيانات</a><a class="nav-link" href="student2-bias-types.html">02 · أنواع التحيز</a><a class="nav-link" href="student3-experiment.html">03 · التجربة</a><a class="nav-link" href="student4-ethical-principles.html">04 · المبادئ الأخلاقية</a><a class="nav-link" href="student5-solutions-survey.html">05 · الحلول والميثاق</a><a class="nav-link" href="about.html">عن المشروع</a><a class="nav-link" href="glossary.html">قاموس المصطلحات</a><a class="nav-link" href="sources.html">المصادر</a></nav>
+<div class="nav-tools"><button class="tool-btn" id="themeToggle" type="button" aria-label="تغيير ألوان الموقع">☼ الوضع النهاري</button></div>
+</div></header><main><section class="page-hero"><div class="wrap"><span class="tag">محمود عمر · كيف تتعلم الأدوات؟</span>
+<h1>كيف تتعلم الأدوات التوليدية؟</h1><p class="lead">من البيانات إلى المخرجات: كيف ينتقل التحيز إلى المحتوى المولّد؟</p>
+<p class="notice">هذا القسم جزء من البحث الرئيسي: تنوع البيانات والتحيز في الذكاء الاصطناعي التوليدي وتقييم أثره في المحتوى المولّد.</p>
+</div></section><div class="wrap article-layout"><article class="article"><section id="section1"><h2>ما الذكاء الاصطناعي التوليدي؟</h2><p>الذكاء الاصطناعي التوليدي هو نوع من أدوات الذكاء الاصطناعي يستطيع إنتاج محتوى جديد، مثل النصوص والصور والأصوات، بناءً على ما تعلّمه من أمثلة كثيرة سابقة. فعندما نكتب للأداة طلبًا، فإنها لا تنسخ إجابة جاهزة من مكان واحد، بل تولّد محتوى جديدًا يشبه في أسلوبه وأفكاره ما رأته أثناء التعلم.</p>
+<p>لهذا السبب ترتبط جودة المحتوى المولّد ارتباطًا مباشرًا بالبيانات التي تعلّمت منها الأداة. فإذا كانت البيانات متنوعة وتمثل فئات وثقافات وآراء مختلفة، كانت المخرجات أقرب إلى التوازن. أما إذا كانت البيانات ناقصة أو مأخوذة من مصدر واحد، فقد تظهر في المخرجات صورة غير عادلة عن بعض الفئات، وهو ما نسميه التحيز.</p></section><section id="section2"><h2>كيف تتعلم الأداة من البيانات؟</h2><p>تتعلم الأداة من كميات كبيرة من البيانات، مثل النصوص والصور، فتلاحظ الأنماط المتكررة فيها: الكلمات التي تظهر معًا كثيرًا، والصفات التي ترتبط بمهنة معينة، والصور التي تتكرر لوصف فئة من الناس. ومع تكرار هذه الأنماط، تبدأ الأداة في اعتبارها قاعدة عامة، فتستخدمها عند توليد محتوى جديد.</p>
+<p>المشكلة أن الأداة لا تفهم العدالة كما يفهمها الإنسان، ولا تعرف أن النمط المتكرر قد يكون ظالمًا أو غير صحيح. فهي تتعلم ما هو موجود في البيانات، سواء كان عادلًا أم متحيزًا. لذلك فإن أي خلل في البيانات، مثل قلة تمثيل فئة معينة أو تكرار صورة نمطية عنها، يمكن أن ينتقل إلى المخرجات.</p>
+<div class="flow-diagram" role="img" aria-label="مخطط يوضح انتقال التحيز من البيانات إلى المخرجات">
+<div class="flow-box"><strong>بيانات التدريب</strong><span>نصوص وصور قد تكون غير متنوعة</span></div><div class="flow-arrow">←</div>
+<div class="flow-box"><strong>التعلم</strong><span>اكتشاف الأنماط المتكررة</span></div><div class="flow-arrow">←</div>
+<div class="flow-box"><strong>المخرجات</strong><span>محتوى جديد قد يحمل التحيز</span></div></div>
+<p class="caption">مخطط مبسط: ينتقل التحيز من بيانات غير متنوعة إلى المخرجات عبر الأنماط التي تتعلمها الأداة.</p></section><section id="section3"><h2>كيف ينشأ التحيز عند ضعف تنوع البيانات؟</h2><p>ينشأ التحيز عندما لا تمثل البيانات جميع الفئات تمثيلًا عادلًا. فمثلًا، إذا كانت أغلب النصوص التي تعلّمت منها الأداة تصف المديرين بأنهم رجال، فقد تولّد الأداة وصفًا للمدير الناجح بصيغة المذكر دائمًا، أو تربط القيادة بالرجال أكثر من النساء. وإذا كانت الصور والأمثلة الثقافية مأخوذة من مجتمع واحد، فقد تصف الأداة الثقافات الأخرى بصورة ناقصة أو نمطية.</p>
+<p>ويزداد الخطر لأن المخرجات تبدو مقنعة ومكتوبة بلغة سليمة، فيظن المستخدم أنها محايدة وصحيحة، بينما هي في الحقيقة تعكس ما كان في البيانات. وهنا تظهر إحدى القضايا الأخلاقية المهمة في الدرس: مسؤولية الإنسان عن فحص المخرجات وعدم قبولها دون تفكير، خاصة عندما تتعلق بفرص الناس في العمل أو بصورتهم في المجتمع.</p></section><section id="section4"><h2>الخلاصة</h2><p>تتعلم أدوات الذكاء الاصطناعي التوليدي الأنماط الموجودة في بياناتها، فإذا ضعُف تنوع هذه البيانات ظهر التحيز في المحتوى المولّد. لذلك فإن تنوع البيانات وعدالة تمثيل الفئات فيها شرط أساسي لمخرجات أكثر عدالة، ويبقى دور الإنسان مهمًا في مراجعة ما تولّده الأداة قبل استخدامه.</p></section><section id="section5"><h2>مراجع هذه الصفحة</h2><ol class="sources"><li>كتاب البرمجة والذكاء الاصطناعي — الصف الثاني الثانوي (تانية بكالوريا)، الدرس 1-3: القضايا الأخلاقية ومبادئ الذكاء الاصطناعي المسؤول.</li></ol><p class="notice"><a href="sources.html">كل مصادر البحث في صفحة المصادر ←</a></p></section></article>
+<aside class="side"><div class="content-card"><h3>في هذه الصفحة</h3><a href="#section1">ما الذكاء الاصطناعي التوليدي؟</a><a href="#section2">كيف تتعلم الأداة من البيانات؟</a><a href="#section3">كيف ينشأ التحيز عند ضعف تنوع البيانات؟</a><a href="#section4">الخلاصة</a><a href="#section5">مراجع هذه الصفحة</a></div></aside></div></main><footer class="footer"><div class="wrap footer-row">
+<span>BIAS/LAB · مشروع بحثي مدرسي · البرمجة والذكاء الاصطناعي · تانية بكالوريا</span>
+<span>الدرس 1-3: القضايا الأخلاقية ومبادئ الذكاء الاصطناعي المسؤول</span>
+</div></footer></body></html>
