@@ -33,3 +33,24 @@ html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-alig
 .topic-visual figcaption{display:flex;flex-direction:column;gap:4px;padding:12px 16px;color:var(--text)}
 .topic-visual figcaption span{color:var(--muted);font-size:.88rem}
 @media(max-width:650px){.processor-photo-grid{grid-template-columns:1fr}.processor-photo-grid .processor-photo-card img{height:190px}.topic-visual{margin:16px auto 22px}}
+
+/* --- إصلاحات الاتجاه والموبايل --- */
+html,body{overflow-x:hidden}
+img,canvas,video{max-width:100%}
+th,td{text-align:right}
+.milestone{border-left:none;border-right:2px solid var(--cyan);border-radius:12px 0 0 12px}
+.callout{border-left:none;border-right:3px solid var(--cyan)}
+.sources,.result-list{padding-left:0;padding-right:20px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chat-launch{inset-inline-end:16px}
+.back-top{inset-inline-end:16px}
+@media(max-width:850px){
+ .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 0}
+ .brand{text-align:center}
+ .nav-links{flex-wrap:wrap;justify-content:center;overflow:visible}
+ .nav-link{font-size:.82rem;padding:8px 10px}
+ .wrap{width:calc(100% - 28px)}
+ table{min-width:520px}
+ .chat-launch{bottom:14px;font-size:.85rem;padding:10px 14px}
+ .back-top{bottom:64px}
+}
