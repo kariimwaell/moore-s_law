@@ -37,6 +37,13 @@ button{font-family:'Amiri',serif;cursor:pointer;background:none;border:0;color:i
 .enter,.next{color:var(--gold);font-size:19px;border:1px solid rgba(217,179,108,.5);border-radius:999px;padding:6px 34px 10px;transition:.3s}
 .enter{margin-top:34px;min-width:210px;padding:10px 42px 14px;font-size:22px;background:rgba(217,179,108,.12);border-color:rgba(217,179,108,.75)}.next{margin-top:28px}
 .enter:hover,.next:hover{background:rgba(217,179,108,.14)}
+.enter .lock{font-size:17px;vertical-align:2px;margin-inline-end:6px}
+.enter.locked{opacity:.75}
+.enter.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.lock-msg{margin-top:18px;min-height:58px;max-width:88vw;font-size:20px;line-height:1.7;color:var(--cream);opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.lock-msg.show{opacity:1;transform:none}
+.lock-msg small{display:block;font-size:17px;color:var(--gold)}
 .hny{font-size:clamp(44px,12vw,72px);color:var(--cream);direction:ltr;line-height:1.15}
 .hny-name{margin-top:14px;font-size:26px;color:var(--gold)}
 .spark{position:fixed;z-index:3;pointer-events:none;border-radius:50%;animation:sparkFly 1.6s ease-out forwards}
@@ -102,8 +109,9 @@ button{font-family:'Amiri',serif;cursor:pointer;background:none;border:0;color:i
     <div class="box"><div class="num" id="cdS">00</div><div class="lab">ثانية</div></div>
   </div>
   <div class="cd-rule b"></div>
-  <div class="cd-note">الهدية هتفتح ليلة 31 ديسمبر الساعة 12</div>
-  <button class="enter" id="enterBtn" type="button">Next · التالي</button>
+  <div class="cd-note" id="cdNote">الهدية هتفتح ليلة 31 ديسمبر الساعة 12</div>
+  <button class="enter locked" id="enterBtn" type="button" aria-disabled="true"><span class="lock" id="lockIcon" aria-hidden="true">🔒</span>Next · التالي</button>
+  <div class="lock-msg" id="lockMsg" role="status" aria-live="polite">مينفعش تفتحي الموقع غير يوم رأس السنة<small>الهدية هتفتح ليلة 31 ديسمبر الساعة 12</small></div>
 </section>
 
 <section class="screen" id="s2">
@@ -173,8 +181,22 @@ function go(id){
 }
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'))})});
 function pad(n){return ('0'+n).slice(-2)}
+var UNLOCK_AT=new Date(2027,0,1,0,0,0);
+function isUnlocked(){return new Date()>=UNLOCK_AT}
+function refreshLock(){
+  var open=isUnlocked(),btn=document.getElementById('enterBtn'),icon=document.getElementById('lockIcon');
+  btn.classList.toggle('locked',!open);
+  btn.setAttribute('aria-disabled',open?'false':'true');
+  if(icon)icon.style.display=open?'none':'';
+  if(open){
+    document.getElementById('lockMsg').classList.remove('show');
+    document.getElementById('cdNote').textContent='الهدية فتحت.. دوسي Next';
+  }
+  return open;
+}
 function tick(){
-  var diff=new Date(2027,0,1,0,0,0)-new Date();if(diff<0)diff=0;
+  var diff=UNLOCK_AT-new Date();if(diff<0)diff=0;
+  refreshLock();
   document.getElementById('cdD').textContent=pad(Math.floor(diff/86400000));
   document.getElementById('cdH').textContent=pad(Math.floor(diff/3600000)%24);
   document.getElementById('cdM').textContent=pad(Math.floor(diff/60000)%60);
@@ -200,6 +222,12 @@ function fireworks(){
   })(b);
 }
 document.getElementById('enterBtn').addEventListener('click',function(){
+  if(!refreshLock()){
+    var btn=document.getElementById('enterBtn');
+    document.getElementById('lockMsg').classList.add('show');
+    btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');
+    return;
+  }
   go('s2');fireworks();
   setTimeout(function(){if(document.getElementById('s2').classList.contains('on'))go('s3')},4200);
 });
